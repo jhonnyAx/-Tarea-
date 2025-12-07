@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Electrónica Básica — Centro Interactivo</title>
+
+<!-- Fuente -->
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+    :root{
+        --bg1:#e6f0ff;
+        --bg2:#f7f9ff;
+        --card:#ffffff;
+        --accent:#145adb;
+        --muted:#5b6b86;
+    }
+    *{box-sizing:border-box}
+    body{
+        font-family:'Nunito',sans-serif;
+        margin:0;
+        background:linear-gradient(180deg,var(--bg1),var(--bg2));
+        color:#0f1724;
+        padding:18px;
+        -webkit-font-smoothing:antialiased;
+    }
+
+    header{
+        text-align:center;
+        margin-bottom:18px;
+    }
+    header h1{
+        margin:6px 0;
+        font-size:32px;
+        color:var(--accent);
+    }
+    header p{margin:0;font-weight:600;color:var(--muted)}
+
+    .layout{
+        display:grid;
+        grid-template-columns:1fr 360px;
+        gap:18px;
+        align-items:start;
+    }
+
+    /* main column */
+    main{
+        min-width:0;
+    }
+
+    .card{
+        background:var(--card);
+        border-radius:12px;
+        padding:16px;
+        box-shadow:0 6px 18px rgba(12,20,40,0.06);
+        margin-bottom:14px;
+    }
+
+    h2{margin:0 0 12px 0;color:#102040;font-size:20px}
+    p{margin:0 0 10px 0;line-height:1.45;color:#17233a}
+
+    /* quick boxes */
+    .grid-3{
+        display:flex;
+        gap:10px;
+        margin-bottom:8px;
+    }
+    .small{
+        flex:1;
+        background:linear-gradient(180deg,#fff,#f6fbff);
+        padding:12px;
+        border-radius:10px;
+        text-align:center;
+        font-weight:700;
+        color:var(--accent);
+        box-shadow:0 4px 12px rgba(10,20,60,0.04);
+    }
+
+    /* calculators */
+    .row{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+    label{font-size:13px;color:var(--muted);width:120px}
+    input[type="number"], select{
+        padding:8px 10px;border-radius:8px;border:1px solid #d7e0f5;flex:1;
+    }
+    button.btn{
+        background:var(--accent);color:white;border:none;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:700;
+        transition:transform .14s;
+    }
+    button.btn:active{transform:translateY(2px)}
+
+    /* flashcards */
+    .cards-wrap{display:flex;gap:10px;flex-wrap:wrap}
+    .flash{
+        width:170px;height:120px;border-radius:10px;background:#fff;padding:12px;display:flex;align-items:center;justify-content:center;
+        text-align:center;font-weight:700;box-shadow:0 8px 20px rgba(10,20,60,0.06);cursor:pointer;transition:transform .18s;
+    }
+    .flash:active{transform:translateY(4px)}
+
+    /* quiz */
+    .options button{display:block;margin:9px 0;padding:10px;border-radius:10px;border:1px solid #e5ecff;background:#fff;cursor:pointer;text-align:left}
+    .options button.correct{background:#e6fff0;border-color:#55c18f}
+    .options button.wrong{background:#fff0f0;border-color:#e06b6b}
+    .small-muted{font-size:13px;color:var(--muted)}
+
+    /* sidebar */
+    aside{min-width:0}
+    .side-section{position:sticky;top:18px}
+    ul{padding-left:18px}
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
+    @media (max-width:940px){
+        .layout{grid-template-columns:1fr; padding-bottom:60px}
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Electrónica Básica</h1>
+    <p>Conceptos, calculadoras y mini-aplicaciones para entender lo esencial</p>
+</header>
+
+<div class="layout">
+    <main>
+
+        <!-- INTRO -->
+        <section class="card">
+            <h2>¿Qué verás aquí?</h2>
+            <div class="grid-3">
+                <div class="small">Conceptos esenciales</div>
+                <div class="small">Calculadoras prácticas</div>
+                <div class="small">Práctica con quiz</div>
+            </div>
+
+            <p><strong>Resumen rápido:</strong> aprenderás sobre componentes básicos (resistencia, condensador, diodo), la <em>Ley de Ohm</em>, cómo funcionan circuitos en serie y paralelo y tendrás herramientas interactivas para calcular y practicar.</p>
+        </section>
+
+        <!-- OHM -->
+        <section class="card">
+            <h2>Calculadora: Ley de Ohm</h2>
+            <p class="small-muted">Introduce dos valores y calcula el tercero. (V = I × R, P = V × I).</p>
+
+            <div class="row">
+                <label for="v">Voltaje (V)</label>
+                <input id="v" type="number" placeholder="ej. 9" step="any" />
+            </div>
+
+            <div class="row">
+                <label for="i">Corriente (A)</label>
+                <input id="i" type="number" placeholder="ej. 0.5" step="any" />
+            </div>
+
+            <div class="row">
+                <label for="r">Resistencia (Ω)</label>
+                <input id="r" type="number" placeholder="ej. 18" step="any" />
+            </div>
+
+            <div style="display:flex;gap:8px;margin-top:8px">
+                <button class="btn" onclick="calculaOhm()">Calcular</button>
+                <button class="btn" style="background:#34495e" onclick="limpiaOhm()">Limpiar</button>
+            </div>
+
+            <div id="ohmRes" style="margin-top:12px;font-weight:700"></div>
+        </section>
+
+        <!-- Serie/Paralelo -->
+        <section class="card">
+            <h2>Resistencias: Serie y Paralelo</h2>
+            <p class="small-muted">Introduce 2 o 3 resistencias y calcula R total según configuración.</p>
+
+            <div class="row">
+                <label for="r1">R1 (Ω)</label><input id="r1" type="number" step="any" placeholder="10" />
+            </div>
+            <div class="row">
+                <label for="r2">R2 (Ω)</label><input id="r2" type="number" step="any" placeholder="10" />
+            </div>
+            <div class="row">
+                <label for="r3">R3 (Ω)</label><input id="r3" type="number" step="any" placeholder="0 (opcional)" />
+            </div>
+
+            <div class="row">
+                <label for="mode">Modo</label>
+                <select id="mode">
+                    <option value="serie">Serie</option>
+                    <option value="paralelo">Paralelo</option>
+                </select>
+            </div>
+
+            <div style="display:flex;gap:8px;margin-top:8px">
+                <button class="btn" onclick="calcRes()">Calcular R total</button>
+                <button class="btn" style="background:#34495e" onclick="limpiaRes()">Limpiar</button>
+            </div>
+
+            <div id="resTotal" style="margin-top:12px;font-weight:700"></div>
+
+            <p style="margin-top:10px" class="small-muted">
+                Tip: en serie las resistencias se suman. En paralelo, 1/Rt = 1/R1 + 1/R2 ...
+            </p>
+        </section>
+
+        <!-- Flashcards -->
+        <section class="card">
+            <h2>Flashcards: Componentes</h2>
+            <p class="small-muted">Haz click para ver la definición.</p>
+
+            <div class="cards-wrap">
+                <div class="flash" onclick="flip(this)" data-def="Componente que se opone al flujo de corriente. Se mide en ohmios (Ω).">Resistencia</div>
+                <div class="flash" onclick="flip(this)" data-def="Almacena energía eléctrica en un campo eléctrico; se mide en faradios (F).">Condensador</div>
+                <div class="flash" onclick="flip(this)" data-def="Permite corriente en una dirección y la bloquea en la otra. Ej: LED (diodo emisor de luz).">Diodo</div>
+                <div class="flash" onclick="flip(this)" data-def="Genera un campo magnético cuando pasa corriente; usado en relés y motores.">Bobina / Inductor</div>
+                <div class="flash" onclick="flip(this)" data-def="Convierte energía eléctrica en luz. Necesita resistencia en serie si es LED.">LED</div>
+            </div>
+        </section>
+
+        <!-- QUIZ -->
+        <section class="card">
+            <h2>Quiz Rápido</h2>
+            <p class="small-muted">3 preguntas, repuesta inmediata.</p>
+
+            <div id="qArea">
+                <div id="qText" style="font-weight:700;margin-bottom:10px">Pulsa "Siguiente pregunta" para comenzar</div>
+                <div id="qOpts" class="options"></div>
+                <div style="margin-top:10px">
+                    <button class="btn" onclick="siguientePregunta()">Siguiente pregunta</button>
+                    <span id="score" style="margin-left:14px;font-weight:700"></span>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Seguridad y recursos -->
+        <section class="card">
+            <h2>Seguridad básica</h2>
+            <ul>
+                <li>No trabajes con corriente de red sin supervisión.</li>
+                <li>Usa siempre herramientas aisladas y gafas de seguridad.</li>
+                <li>Verifica polaridad de componentes (LED, diodos, condensadores electrolíticos).</li>
+                <li>Desconecta la fuente antes de modificar circuitos.</li>
+            </ul>
+
+            <h2 style="margin-top:12px">Recursos (rápido)</h2>
+            <ul>
+                <li>Busca tutoriales de "Ley de Ohm" y "Circuitos en serie y paralelo".</li>
+                <li>Prueba un simulador online (ej. Falstad o Tinkercad Circuits).</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- Sidebar -->
+    <aside>
+        <div class="side-section">
+            <section class="card">
+                <h2>Panel de utilidad</h2>
+                <p class="small-muted">Choque rápido</p>
+                <div style="margin-top:8px">
+                    <div style="font-weight:700">Ohm: V = I × R</div>
+                    <div class="small-muted" style="margin-top:6px">P = V × I</div>
+                </div>
+            </section>
+
+            <section class="card" style="margin-top:12px">
+                <h2>Dato curioso</h2>
+                <div id="datoSide">Los semiconductores son clave en la electrónica moderna.</div>
+                <div style="margin-top:8px">
+                    <button class="btn" onclick="generaDato()">Siguiente dato</button>
+                </div>
+            </section>
+
+            <section class="card" style="margin-top:12px">
+                <h2>Motivación</h2>
+                <p id="miniM">Aprende un poco cada día. 20 minutos constantes valen más que 3 horas de golpe.</p>
+                <div style="margin-top:8px">
+                    <button class="btn" onclick="motivacion()">Ánimo</button>
+                </div>
+            </section>
+        </div>
+    </aside>
+</div>
+
+
+
+<script>
+/* ================= OHM ================ */
+function calculaOhm(){
+    const v = parseFloat(document.getElementById('v').value);
+    const i = parseFloat(document.getElementById('i').value);
+    const r = parseFloat(document.getElementById('r').value);
+    let out = '';
+
+    // If two provided, compute third
+    const provided = [!isNaN(v),!isNaN(i),!isNaN(r)].filter(Boolean).length;
+    if(provided < 2){
+        out = 'Introduce al menos dos valores (V, I, R).';
+        document.getElementById('ohmRes').innerText = out; return;
+    }
+
+    if(isNaN(v)){
+        // V = I * R
+        const V = i * r;
+        out = `Voltaje (V) = ${round(V)} V — Potencia P = ${round(V * i)} W`;
+    } else if(isNaN(i)){
+        // I = V / R
+        if(r === 0){ out = 'R no puede ser 0.'; document.getElementById('ohmRes').innerText = out; return; }
+        const I = v / r;
+        out = `Corriente (I) = ${round(I)} A — Potencia P = ${round(v * I)} W`;
+    } else if(isNaN(r)){
+        // R = V / I
+        if(i === 0){ out = 'I no puede ser 0.'; document.getElementById('ohmRes').innerText = out; return; }
+        const R = v / i;
+        out = `Resistencia (R) = ${round(R)} Ω — Potencia P = ${round(v * i)} W`;
+    } else {
+        // All three provided: check consistency
+        const check = Math.abs(v - (i*r)) < 1e-6;
+        out = check ? 'Valores consistentes. ' : 'Valores NO consistentes con V = I×R. ';
+        out += `P = ${round(v*i)} W`;
+    }
+
+    document.getElementById('ohmRes').innerText = out;
+}
+function limpiaOhm(){
+    document.getElementById('v').value=''; document.getElementById('i').value=''; document.getElementById('r').value='';
+    document.getElementById('ohmRes').innerText='';
+}
+
+/* ============== RESISTENCIAS ============== */
+function calcRes(){
+    const a = parseFloat(document.getElementById('r1').value) || 0;
+    const b = parseFloat(document.getElementById('r2').value) || 0;
+    const c = parseFloat(document.getElementById('r3').value) || 0;
+    const mode = document.getElementById('mode').value;
+    const arr = [a,b,c].filter(x=>x>0);
+
+    if(arr.length === 0){ document.getElementById('resTotal').innerText='Introduce al menos una resistencia > 0.'; return; }
+
+    let res = 0;
+    if(mode === 'serie'){
+        res = arr.reduce((s,x)=>s+x,0);
+    } else {
+        // paralelo
+        let inv = arr.reduce((s,x)=>s + (1/x), 0);
+        res = 1/inv;
+    }
+    document.getElementById('resTotal').innerText = `R total = ${round(res)} Ω`;
+}
+function limpiaRes(){
+    document.getElementById('r1').value=''; document.getElementById('r2').value=''; document.getElementById('r3').value='';
+    document.getElementById('resTotal').innerText='';
+}
+
+/* ============== FLASHCARDS ============== */
+function flip(el){
+    const def = el.getAttribute('data-def');
+    const current = el.innerText;
+    if(el.getAttribute('data-show') === 'def'){
+        // show term
+        el.innerText = el.getAttribute('data-term') || 'Term';
+        el.setAttribute('data-show','term');
+    } else {
+        // save term and show def
+        el.setAttribute('data-term', current);
+        el.innerText = def;
+        el.setAttribute('data-show','def');
+    }
+}
+
+/* ============== QUIZ ============== */
+const quiz = [
+    {q:"¿Qué unidad mide la resistencia?", ops:["Voltio (V)","Ohmio (Ω)","Amperio (A)"], ans:1},
+    {q:"Ley de Ohm expresa:", ops:["V = I × R","I = V + R","P = R / I"], ans:0},
+    {q:"En paralelo, la resistencia total es:", ops:["Suma directa","Menor que la menor","Mayor que la mayor"], ans:1}
+];
+let qIndex = -1;
+let score = 0;
+let asked = 0;
+function siguientePregunta(){
+    if(asked >= 3){ document.getElementById('qText').innerText = `Quiz finalizado. Puntuación: ${score}/3`; document.getElementById('qOpts').innerHTML=''; return; }
+    qIndex = Math.floor(Math.random() * quiz.length);
+    const q = quiz[qIndex];
+    document.getElementById('qText').innerText = q.q;
+    let html = '';
+    q.ops.forEach((o,i)=> html += `<button onclick="evalua(${i})">${o}</button>`);
+    document.getElementById('qOpts').innerHTML = html;
+    document.getElementById('score').innerText = `Progreso: ${asked}/3`;
+}
+function evalua(opt){
+    const q = quiz[qIndex];
+    const btns = document.querySelectorAll('#qOpts button');
+    // disable
+    btns.forEach(b=>b.disabled=true);
+    if(opt === q.ans){
+        btns[opt].classList.add('correct');
+        score++;
+        document.getElementById('qText').innerText = '✅ Correcto';
+    } else {
+        btns[opt].classList.add('wrong');
+        btns[q.ans].classList.add('correct');
+        document.getElementById('qText').innerText = '❌ Incorrecto';
+    }
+    asked++;
+    document.getElementById('score').innerText = `Progreso: ${asked}/3 · Puntos: ${score}`;
+}
+
+/* ============== SIDEBAR ============== */
+const datos = [
+    'Los semiconductores controlan la corriente en chips.',
+    'Un condensador puede almacenar carga por un corto tiempo.',
+    'Las resistencias limitan la corriente en un circuito.',
+    'Los transistores funcionan como interruptores o amplificadores.'
+];
+function generaDato(){ document.getElementById('datoSide').innerText = datos[Math.floor(Math.random()*datos.length)]; }
+function motivacion(){ document.getElementById('miniM').innerText = 'Un paso pequeño hoy es una ventaja grande mañana.'; }
+
+/* ============== UTIL ============== */
+function round(x){ return Math.round((x + Number.EPSILON) * 1000)/1000; }
+
+/* Inicial */
+(function init(){
+    // set flashcards terms visible (they show term initially)
+    document.querySelectorAll('.flash').forEach(el => el.setAttribute('data-show','term'));
+})();
+</script>
+
+</body>
+</html>
